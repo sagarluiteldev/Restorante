@@ -2,6 +2,8 @@
 html { scroll-behavior: auto; }
 main { overflow-x: clip; }
 
+.hero { isolation: isolate; }
+
 .menu-motion-zone {
   position: relative;
   z-index: 2;
@@ -11,6 +13,7 @@ main { overflow-x: clip; }
 .menu-wrap {
   margin: 0 auto;
   transform-origin: 50% 0%;
+  contain: layout style;
 }
 
 @media (prefers-reduced-motion: no-preference) {

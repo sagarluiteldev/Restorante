@@ -1,9 +1,10 @@
 import './style.css'
+import 'lenis/dist/lenis.css'
 import './overrides.css'
 import './mobile.css'
+import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 const dishes = [
   ['Antipasti', 'antipasti', [
@@ -71,10 +72,52 @@ document.querySelector('.menu-toggle')?.addEventListener('click', event => {
 const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('visible')), { threshold: .12 })
 document.querySelectorAll('.reveal, .review').forEach(element => observer.observe(element))
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
+gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
 const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function initSmoothScroll() {
+  const lenis = new Lenis({
+    lerp: 0.08,
+    smoothWheel: true,
+    syncTouch: true,
+    syncTouchLerp: 0.08,
+    touchInertiaExponent: 1.65,
+    wheelMultiplier: 1,
+    touchMultiplier: 1,
+    allowNestedScroll: true,
+    autoRaf: false,
+  })
+
+  // Feed Lenis's sub-pixel animatedScroll float into ScrollTrigger so slow
+  // wheel or touch motion never quantizes to integer window.scrollY steps.
+  ScrollTrigger.scrollerProxy(document.documentElement, {
+    scrollTop(value) {
+      if (arguments.length && Math.abs(value - lenis.scroll) > 0.5) {
+        lenis.scrollTo(value, { immediate: true })
+      }
+      return lenis.scroll
+    },
+    getBoundingClientRect() {
+      return {
+        top: 0,
+        left: 0,
+        width: window.innerWidth,
+        height: window.innerHeight,
+      }
+    },
+  })
+
+  lenis.on('scroll', ScrollTrigger.update)
+
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000)
+  })
+  gsap.ticker.lagSmoothing(0)
+
+  return lenis
+}
 
 /**
  * Computes the resting document Y scroll target for an anchor element while
@@ -92,7 +135,7 @@ function getRestingScrollY(target) {
   return Math.max(0, top - headerHeight - extraOffset)
 }
 
-function initAnchorScroll() {
+function initAnchorScroll(lenis) {
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"], a[href^="/#"]')
     if (!link) return
@@ -112,24 +155,18 @@ function initAnchorScroll() {
     }
 
     const y = getRestingScrollY(target)
-    if (prefersReducedMotion()) {
-      window.scrollTo(0, y)
-      return
-    }
-
-    gsap.to(window, {
-      scrollTo: { y, autoKill: true },
-      duration: 0.75,
-      ease: 'power2.inOut',
+    lenis.scrollTo(y, {
+      duration: 1.1,
+      immediate: prefersReducedMotion(),
     })
   })
 }
 
 /**
- * Drives the tilted paper-card menu entrance with GSAP ScrollTrigger across
- * desktop and mobile breakpoints while locking touch scroll to rAF on mobile.
+ * Drives the tilted paper-card menu entrance with GSAP ScrollTrigger synced to
+ * Lenis across desktop and mobile breakpoints.
  */
-function initMenuScrollAnimation() {
+function initMenuScrollAnimation(lenis) {
   const menu = document.querySelector('.menu-wrap')
   const hero = document.querySelector('.hero')
   const heroCopy = document.querySelector('.hero-copy')
@@ -161,19 +198,6 @@ function initMenuScrollAnimation() {
 
   mm.add(
     {
-      isTouch: '(hover: none), (pointer: coarse)',
-      allowMotion: '(prefers-reduced-motion: no-preference)',
-    },
-    (context) => {
-      if (context.conditions.isTouch && context.conditions.allowMotion) {
-        ScrollTrigger.normalizeScroll({ allowNestedScroll: true })
-        return () => ScrollTrigger.normalizeScroll(false)
-      }
-    }
-  )
-
-  mm.add(
-    {
       isDesktop: '(min-width: 761px) and (prefers-reduced-motion: no-preference)',
       isMobile: '(max-width: 760px) and (prefers-reduced-motion: no-preference)',
     },
@@ -181,6 +205,8 @@ function initMenuScrollAnimation() {
       const { isDesktop, isMobile } = context.conditions
       if (!isDesktop && !isMobile) return
 
+      // Use scrub: true so ScrollTrigger tracks Lenis's lerped scroll 1:1
+      // on the same ticker frame without double-lerp lag or slow-scroll stutter.
       gsap.from(menu, {
         x: () => getStartX(isMobile),
         y: () => getStartY(isMobile),
@@ -188,19 +214,23 @@ function initMenuScrollAnimation() {
         rotation: isMobile ? 1.6 : 5,
         transformOrigin: '50% 0%',
         force3D: true,
-        ease: 'none',
+        ease: 'sine.out',
         scrollTrigger: {
           start: 0,
           end: () => getScrollDistance(isMobile),
-          scrub: isMobile ? (ScrollTrigger.isTouch === 1 ? 0.2 : 0.45) : 0.55,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       })
     }
   )
 
-  document.fonts?.ready.then(() => ScrollTrigger.refresh())
+  document.fonts?.ready.then(() => {
+    lenis.resize()
+    ScrollTrigger.refresh()
+  })
 }
 
-initAnchorScroll()
-initMenuScrollAnimation()
+const lenis = initSmoothScroll()
+initAnchorScroll(lenis)
+initMenuScrollAnimation(lenis)
