@@ -1,6 +1,9 @@
 import './style.css'
 import './overrides.css'
 import './mobile.css'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 const dishes = [
   ['Antipasti', 'antipasti', [
@@ -39,7 +42,7 @@ const nav = () => `<header class="site-header"><a class="brand" href="/">${icon}
 const divider = () => '<span class="ornament"><i></i>♧<i></i></span>'
 
 function menuMarkup() {
-  return `<div class="menu-motion-zone"><section class="menu-wrap" id="menu"><div class="menu-title"><h2>OUR MENU</h2></div><div class="category-tabs">${dishes.map(([name, id]) => `<a href="#${id}">${name}</a>`).join('')}</div><div class="menu-groups">${dishes.map(([name, id, rows]) => `<article class="menu-group" id="${id}"><h3>${divider()}<b>${name.toUpperCase()}</b>${divider()}</h3><div class="dish-list">${rows.map(([image, title, price, desc]) => `<div class="dish"><img src="/assets/${image}" alt="${title}"><div class="dish-copy"><div class="dish-top"><strong>${title}</strong><span></span><b>${price}</b></div><p>${desc}</p></div></div>`).join('')}</div></article>`).join('')}</div></section></div>`
+  return `<div class="menu-motion-zone"><section class="menu-wrap" id="menu"><div class="menu-title"><h2>OUR MENU</h2></div><div class="category-tabs">${dishes.map(([name, id]) => `<a href="#${id}">${name}</a>`).join('')}</div><div class="menu-groups">${dishes.map(([name, id, rows]) => `<article class="menu-group" id="${id}"><h3>${divider()}<b>${name.toUpperCase()}</b>${divider()}</h3><div class="dish-list">${rows.map(([image, title, price, desc]) => `<div class="dish"><img src="/assets/${image}" alt="${title}" width="128" height="76" decoding="async"><div class="dish-copy"><div class="dish-top"><strong>${title}</strong><span></span><b>${price}</b></div><p>${desc}</p></div></div>`).join('')}</div></article>`).join('')}</div></section></div>`
 }
 
 function reservation() {
@@ -49,7 +52,7 @@ function reservation() {
 function footer() { return `<footer class="site-footer"><a class="footer-brand" href="/"><img src="/assets/logo.svg" alt="Ristorante"></a><div class="footer-details"><address><span>Visit us</span>Via del Corso 24<br>00186 Roma, Italy</address><div><span>Opening hours</span>Mon–Sun · 12:00–23:00</div><div><span>Reservations</span><a href="tel:+390612345678">+39 06 1234 5678</a></div></div><div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a></div></footer>` }
 
 function home() {
-  return `${nav()}<main><section class="hero"><img class="hero-paper" src="/assets/hero-background.jpg" alt=""><img class="hero-left" src="/assets/hero-right.png" alt=""><img class="hero-right" src="/assets/hero-left.png" alt=""><div class="hero-copy reveal"><p class="eyebrow">ITALIAN RESTAURANT</p><h1>TRADITION ON<br>EVERY PLATE</h1><p class="intro">Authentic Italian dishes prepared with care, tradition, and a passion for simple, honest flavors.</p><p class="rating">★ <b>4.8</b> <span>average rating on Tripadvisor</span></p></div></section>${menuMarkup()}<section class="about" id="about-us"><img src="/assets/about.jpg" alt="Dinner with a view over the historic city."><div class="about-card reveal"><p class="eyebrow">ABOUT US</p><h2>TRADITION SINCE 1992</h2><p>Inspired by generations of Italian cooking, we celebrate classic flavors and a welcoming dining experience. Located at the heart of the city, we’re a favorite stop for locals and travelers alike.</p></div></section><section class="perks"><div><i>♨</i>Traditional Italian recipes<br>cooked using classic methods</div><div><i>♡</i>Loved by locals and travelers<br>from around the world wide</div><div><i>⌖</i>Located in the heart of the<br>historic city center area…</div></section><section class="reviews"><p class="rating">★ <b>4.8</b> <span>average rating on Tripadvisor</span></p><div class="review-grid"><article class="review tilt-left"><p>We found this place while visiting the city and came back twice. The pasta was excellent, and the atmosphere felt warm and welcoming.</p><strong>★★★★★</strong><small><img src="/assets/anna.jpg"> Anna M.</small></article><article class="review tilt-right"><p>Great Italian food with generous portions and friendly service. Perfect stop after a day of sightseeing. Highly recommended.</p><strong>★★★★★</strong><small><img src="/assets/marco.jpg"> Marco R.</small></article></div></section>${reservation()}</main>${footer()}<a class="float-book" href="#reservation">RESERVE A TABLE</a>`
+  return `${nav()}<main><section class="hero"><img class="hero-paper" src="/assets/hero-background.jpg" alt="" fetchpriority="high" decoding="async"><img class="hero-left" src="/assets/hero-right.png" alt="" decoding="async"><img class="hero-right" src="/assets/hero-left.png" alt="" decoding="async"><div class="hero-copy reveal"><p class="eyebrow">ITALIAN RESTAURANT</p><h1>TRADITION ON<br>EVERY PLATE</h1><p class="intro">Authentic Italian dishes prepared with care, tradition, and a passion for simple, honest flavors.</p><p class="rating">★ <b>4.8</b> <span>average rating on Tripadvisor</span></p></div></section>${menuMarkup()}<section class="about" id="about-us"><img src="/assets/about.jpg" alt="Dinner with a view over the historic city." loading="lazy" decoding="async"><div class="about-card reveal"><p class="eyebrow">ABOUT US</p><h2>TRADITION SINCE 1992</h2><p>Inspired by generations of Italian cooking, we celebrate classic flavors and a welcoming dining experience. Located at the heart of the city, we’re a favorite stop for locals and travelers alike.</p></div></section><section class="perks"><div><i>♨</i>Traditional Italian recipes<br>cooked using classic methods</div><div><i>♡</i>Loved by locals and travelers<br>from around the world wide</div><div><i>⌖</i>Located in the heart of the<br>historic city center area…</div></section><section class="reviews"><p class="rating">★ <b>4.8</b> <span>average rating on Tripadvisor</span></p><div class="review-grid"><article class="review tilt-left"><p>We found this place while visiting the city and came back twice. The pasta was excellent, and the atmosphere felt warm and welcoming.</p><strong>★★★★★</strong><small><img src="/assets/anna.jpg" alt="" width="42" height="42" loading="lazy" decoding="async"> Anna M.</small></article><article class="review tilt-right"><p>Great Italian food with generous portions and friendly service. Perfect stop after a day of sightseeing. Highly recommended.</p><strong>★★★★★</strong><small><img src="/assets/marco.jpg" alt="" width="42" height="42" loading="lazy" decoding="async"> Marco R.</small></article></div></section>${reservation()}</main>${footer()}<a class="float-book" href="#reservation">RESERVE A TABLE</a>`
 }
 
 function contact() {
@@ -68,21 +71,136 @@ document.querySelector('.menu-toggle')?.addEventListener('click', event => {
 const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('visible')), { threshold: .12 })
 document.querySelectorAll('.reveal, .review').forEach(element => observer.observe(element))
 
-// Mirrors the reference's scroll-linked Framer transform: the whole menu
-// starts small, offset, and tilted, then resolves to its full paper-card view.
-const menu = document.querySelector('.menu-wrap')
-if (menu) {
-  const easeInOutCubic = value => value < .5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2
-  const updateMenuMotion = () => {
-    const isMobile = innerWidth <= 760
-    const progress = easeInOutCubic(Math.min(Math.max(scrollY / (isMobile ? 450 : 760), 0), 1))
-    const x = (isMobile ? -10 : -320) * (1 - progress)
-    const y = (isMobile ? -330 : -670) + (isMobile ? 330 : 736) * progress
-    const scale = (isMobile ? .92 : .76) + (isMobile ? .08 : .24) * progress
-    const rotation = (isMobile ? 1.5 : 6) * (1 - progress)
-    menu.style.transform = `translateX(${x}px) translateY(${y}px) scale(${scale}) rotate(${rotation}deg)`
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
+ScrollTrigger.config({ ignoreMobileResize: true })
+
+const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/**
+ * Computes the resting document Y scroll target for an anchor element while
+ * ignoring CSS transforms applied during the menu card entrance animation.
+ */
+function getRestingScrollY(target) {
+  let top = 0
+  let el = target
+  while (el && el !== document.body) {
+    top += el.offsetTop
+    el = el.offsetParent
   }
-  updateMenuMotion()
-  addEventListener('scroll', updateMenuMotion, { passive: true })
-  addEventListener('resize', updateMenuMotion)
+  const headerHeight = document.querySelector('.site-header')?.offsetHeight || 0
+  const extraOffset = target.classList.contains('menu-group') ? 16 : 0
+  return Math.max(0, top - headerHeight - extraOffset)
 }
+
+function initAnchorScroll() {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"], a[href^="/#"]')
+    if (!link) return
+    const href = link.getAttribute('href')
+    const id = href.slice(href.indexOf('#') + 1)
+    const target = id ? document.getElementById(id) : null
+    if (!target) return
+
+    event.preventDefault()
+    const navEl = document.querySelector('nav')
+    const toggleBtn = document.querySelector('.menu-toggle')
+    if (navEl?.classList.contains('open')) {
+      navEl.classList.remove('open')
+      toggleBtn?.classList.remove('active')
+      toggleBtn?.setAttribute('aria-expanded', 'false')
+      toggleBtn?.setAttribute('aria-label', 'Open menu')
+    }
+
+    const y = getRestingScrollY(target)
+    if (prefersReducedMotion()) {
+      window.scrollTo(0, y)
+      return
+    }
+
+    gsap.to(window, {
+      scrollTo: { y, autoKill: true },
+      duration: 0.75,
+      ease: 'power2.inOut',
+    })
+  })
+}
+
+/**
+ * Drives the tilted paper-card menu entrance with GSAP ScrollTrigger across
+ * desktop and mobile breakpoints while locking touch scroll to rAF on mobile.
+ */
+function initMenuScrollAnimation() {
+  const menu = document.querySelector('.menu-wrap')
+  const hero = document.querySelector('.hero')
+  const heroCopy = document.querySelector('.hero-copy')
+  if (!menu || !hero || !heroCopy) return
+
+  const getStartY = (isMobile) => {
+    const availableSpace = Math.max(0, hero.offsetHeight - (heroCopy.offsetTop + heroCopy.offsetHeight))
+    if (isMobile) {
+      return -Math.round(Math.max(135, Math.min(220, availableSpace - 36)))
+    }
+    return -Math.round(Math.max(120, Math.min(290, availableSpace - 18)))
+  }
+
+  const getStartX = (isMobile) => {
+    if (isMobile) return -6
+    const maxOffset = Math.max(100, (window.innerWidth - menu.offsetWidth) * 0.65)
+    return -Math.round(Math.min(240, window.innerWidth * 0.17, maxOffset))
+  }
+
+  const getScrollDistance = (isMobile) => {
+    const heroHeight = hero.offsetHeight
+    if (isMobile) {
+      return Math.round(Math.max(360, Math.min(500, heroHeight * 0.6)))
+    }
+    return Math.round(Math.max(520, Math.min(720, heroHeight * 0.85)))
+  }
+
+  const mm = gsap.matchMedia()
+
+  mm.add(
+    {
+      isTouch: '(hover: none), (pointer: coarse)',
+      allowMotion: '(prefers-reduced-motion: no-preference)',
+    },
+    (context) => {
+      if (context.conditions.isTouch && context.conditions.allowMotion) {
+        ScrollTrigger.normalizeScroll({ allowNestedScroll: true })
+        return () => ScrollTrigger.normalizeScroll(false)
+      }
+    }
+  )
+
+  mm.add(
+    {
+      isDesktop: '(min-width: 761px) and (prefers-reduced-motion: no-preference)',
+      isMobile: '(max-width: 760px) and (prefers-reduced-motion: no-preference)',
+    },
+    (context) => {
+      const { isDesktop, isMobile } = context.conditions
+      if (!isDesktop && !isMobile) return
+
+      gsap.from(menu, {
+        x: () => getStartX(isMobile),
+        y: () => getStartY(isMobile),
+        scale: isMobile ? 0.93 : 0.78,
+        rotation: isMobile ? 1.6 : 5,
+        transformOrigin: '50% 0%',
+        force3D: true,
+        ease: 'none',
+        scrollTrigger: {
+          start: 0,
+          end: () => getScrollDistance(isMobile),
+          scrub: isMobile ? (ScrollTrigger.isTouch === 1 ? 0.2 : 0.45) : 0.55,
+          invalidateOnRefresh: true,
+        },
+      })
+    }
+  )
+
+  document.fonts?.ready.then(() => ScrollTrigger.refresh())
+}
+
+initAnchorScroll()
+initMenuScrollAnimation()

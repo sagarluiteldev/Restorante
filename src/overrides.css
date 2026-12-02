@@ -1,4 +1,28 @@
 /* Reference-accurate scroll composition for the opening scene. */
+html { scroll-behavior: auto; }
+main { overflow-x: clip; }
+
+.menu-motion-zone {
+  position: relative;
+  z-index: 2;
+  overflow-x: clip;
+}
+
+.menu-wrap {
+  margin: 0 auto;
+  transform-origin: 50% 0%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-wrap {
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+}
+
+.menu-group { scroll-margin-top: 84px; }
+.about, .reservation { scroll-margin-top: 68px; }
+
 @media (min-width: 761px) {
   .hero {
     height: calc(100svh - 68px);
@@ -22,14 +46,6 @@
   .hero-right { mask-image: linear-gradient(to bottom, #000 62%, transparent); }
   .hero-copy { z-index: 2; }
 
-  .menu-motion-zone { position: relative; z-index: 2; }
-
-  .menu-wrap {
-    margin: 0 auto;
-    will-change: transform;
-    transform-origin: 50% 50%;
-  }
-
   .menu-group {
     opacity: 1;
     transform: none;
@@ -44,6 +60,16 @@
   }
 
   .hero::after { content: none; }
+  .menu-group { scroll-margin-top: 72px; }
+  .about, .reservation { scroll-margin-top: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .review { opacity: 1; transition: none; }
+  .tilt-left { transform: rotate(2deg); }
+  .tilt-right { transform: rotate(-2deg); }
 }
 
 /* A simple, generously sized booking card over the reservation photograph. */

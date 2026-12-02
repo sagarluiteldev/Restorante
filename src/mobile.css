@@ -42,8 +42,6 @@
     pointer-events:auto;
   }
 
-  .menu-motion-zone { position:relative; z-index:2; }
-  .menu-wrap { transform-origin:50% 50%; }
   .menu-group,
   .menu-group.visible { opacity:1; transform:none; transition:none; }
   .about {
