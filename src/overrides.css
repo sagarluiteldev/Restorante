@@ -1,0 +1,82 @@
+/* Reference-accurate scroll composition for the opening scene. */
+@media (min-width: 761px) {
+  .hero {
+    height: calc(100svh - 68px);
+    min-height: 652px;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    inset: auto 0 0;
+    height: 36%;
+    background: linear-gradient(to bottom, transparent 15%, rgba(255, 255, 255, .95) 100%);
+  }
+
+  .hero-left,
+  .hero-right { z-index: 0; }
+
+  .hero-left { mask-image: linear-gradient(to bottom, #000 74%, transparent); }
+  .hero-right { mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+  .hero-copy { z-index: 2; }
+
+  .menu-motion-zone { position: relative; z-index: 2; }
+
+  .menu-wrap {
+    margin: 0 auto;
+    will-change: transform;
+    transform-origin: 50% 50%;
+  }
+
+  .menu-group {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    height: calc(100svh - 60px);
+    min-height: 590px;
+  }
+
+  .hero::after { content: none; }
+}
+
+/* A simple, generously sized booking card over the reservation photograph. */
+.reservation { padding:68px 0 0; display:block; }
+.reservation-panel { width:min(640px, calc(100% - 48px)); min-height:677px; margin:0 auto; padding:52px 28px 44px; background:transparent; }
+.reservation-copy p { max-width:540px; margin-bottom:36px; }
+.booking { position:relative; z-index:1; width:min(330px,100%); margin:0 auto; padding:27px 25px 24px; border-radius:0; box-shadow:0 16px 32px rgba(25,25,20,.13); }
+.booking h3 { font-size:17px; margin-bottom:16px; }
+.booking-row { display:block; }
+.booking label { display:grid; grid-template-columns:58px 1fr; align-items:center; gap:0; padding:14px 0; border-bottom:1px solid #deded9; font-size:13px; color:#595956; }
+.booking label span { font-size:12px; color:#888883; }
+.booking input,.booking select { min-width:0; padding:0; border:0; border-radius:0; color:#222; font-size:13px; background:transparent; }
+.booking select { appearance:auto; }
+.booking button { margin-top:18px; padding:14px 10px; border-radius:0; background:#c84449; text-transform:uppercase; font-size:12px; letter-spacing:.08em; }
+
+/* A practical restaurant footer, with location and service details rather than repeated navigation. */
+.site-footer { min-height:156px; padding:34px max(5%, 36px); border-top:1px solid #deded8; background:#fbfbf8; display:grid; grid-template-columns:1fr 2fr 1fr; align-items:center; gap:32px; }
+.site-footer .footer-brand { justify-self:start; display:block; }
+.site-footer .footer-brand img { display:block; width:128px; height:auto; }
+.site-footer .footer-details { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:25px; color:#454540; font-size:13px; line-height:1.55; }
+.site-footer .footer-details address { font-style:normal; }
+.site-footer .footer-details span { display:block; margin-bottom:5px; color:#898982; font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
+.site-footer .footer-details a { color:inherit; text-decoration:none; }
+.site-footer .socials { justify-self:end; display:flex; align-items:center; gap:15px; }
+.site-footer .socials a { display:grid; place-items:center; width:24px; height:24px; color:#222; border:1px solid #d1d1ca; border-radius:50%; text-decoration:none; font-size:13px; }
+.site-footer a:hover { opacity:.58; }
+
+@media(max-width:760px) {
+  .reservation { padding-top:44px; min-height:0; }
+  .reservation-panel { width:calc(100% - 28px); min-height:0; padding:36px 14px 30px; }
+  .reservation-copy h2 { font-size:34px; }
+  .reservation-copy p { margin:14px auto 27px; }
+  .booking { width:min(310px,100%); padding:24px 20px 20px; }
+  .site-footer { display:flex; flex-direction:column; }
+  .site-footer .footer-brand,.site-footer .socials { justify-self:auto; }
+}

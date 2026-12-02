@@ -1,0 +1,82 @@
+/* Mobile-specific controls and the smaller paper-card entrance. */
+
+@media (max-width:760px) {
+  .site-header { position:sticky; z-index:30; }
+
+  .menu-toggle {
+    display:grid;
+    place-content:center;
+    gap:7px;
+    width:43px;
+    height:43px;
+    padding:0;
+    color:#141313;
+    cursor:pointer;
+  }
+
+  .menu-toggle i {
+    display:block;
+    width:24px;
+    height:1.5px;
+    background:currentColor;
+    transition:transform .28s ease;
+  }
+
+  .menu-toggle.active i:first-child { transform:translateY(4.25px) rotate(45deg); }
+  .menu-toggle.active i:last-child { transform:translateY(-4.25px) rotate(-45deg); }
+
+  nav {
+    display:flex;
+    visibility:hidden;
+    opacity:0;
+    transform:translateY(-12px);
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease, visibility .25s;
+    align-items:flex-start;
+  }
+
+  nav.open {
+    visibility:visible;
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+
+  .menu-motion-zone { position:relative; z-index:2; }
+  .menu-wrap { transform-origin:50% 50%; }
+  .menu-group,
+  .menu-group.visible { opacity:1; transform:none; transition:none; }
+  .about {
+    height:auto;
+    margin-top:34px;
+    padding-bottom:34px;
+    overflow:visible;
+    background:#f7f7f4;
+  }
+
+  .about > img {
+    display:block;
+    height:365px;
+    object-position:center;
+  }
+
+  .about-card {
+    position:relative;
+    top:auto;
+    left:auto;
+    transform:none;
+    opacity:1;
+    width:calc(100% - 32px);
+    margin:-78px auto 0;
+    padding:34px 24px 31px;
+    box-shadow:0 10px 26px rgba(22,22,20,.08);
+  }
+
+  .about-card .eyebrow { margin-bottom:20px; }
+  .about-card h2 { font-size:33px; line-height:1.12; }
+  .about-card p:last-child { margin-top:20px; line-height:1.5; }
+
+  .site-footer { min-height:0; padding:38px 22px 32px; align-items:center; gap:24px; text-align:center; }
+  .site-footer .footer-details { width:100%; grid-template-columns:1fr; gap:18px; }
+  .site-footer .socials { width:100%; justify-content:center; }
+}
